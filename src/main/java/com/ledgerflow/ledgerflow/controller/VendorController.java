@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ledgerflow.ledgerflow.dto.CreateVendorRequestDTO;
 import com.ledgerflow.ledgerflow.entity.Vendor;
 import com.ledgerflow.ledgerflow.service.VendorService;
 
@@ -39,8 +40,8 @@ public class VendorController {
 	}
 
 	@PostMapping("/vendors")
-	public ResponseEntity<Vendor> createVendor(@Valid @RequestBody Vendor vendor) {
-		Vendor saveVendor = vendorService.saveVendor(vendor);
+	public ResponseEntity<Vendor> createVendor(@Valid @RequestBody CreateVendorRequestDTO dto) {
+		Vendor saveVendor = vendorService.saveVendor(dto);
 		return new ResponseEntity<Vendor>(saveVendor, HttpStatus.CREATED);
 	}
 

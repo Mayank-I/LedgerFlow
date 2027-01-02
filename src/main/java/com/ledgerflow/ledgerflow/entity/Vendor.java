@@ -24,50 +24,51 @@ public class Vendor {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	@NotBlank
 	@Size(max = 150)
-	@Column(name = "vendor_name",nullable = false,length=150)	
+	@Column(name = "vendor_name", nullable = false, length = 150)
 	private String name;
-	
+
 	@NotBlank
 	@Email
 	@Size(max = 200)
-	@Column(nullable = false,length=200)
+	@Column(nullable = false, length = 200)
 	private String email;
-	
+
 	@NotBlank
 	@Pattern(regexp = "^\\+?[0-9]{10,14}$")
-	@Column(nullable = false,length=15)
+	@Column(nullable = false, length = 15)
 	private String phone;
-	
+
 	@NotBlank
 	@Column(nullable = false)
+	@Size(max = 255)
 	private String address;
-	
+
 	@NotBlank
 	@Pattern(regexp = "^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$")
-	@Column(nullable = false,unique = true,length = 15)
+	@Column(nullable = false, unique = true, length = 15)
 	private String gstin;
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
-	private VendorStatus status=VendorStatus.ACTIVE;
-	@Column(nullable = false,updatable = false)
+	private VendorStatus status = VendorStatus.ACTIVE;
+	@Column(nullable = false, updatable = false)
 	private LocalDateTime createdAt;
 	@Column(nullable = false)
 	private LocalDateTime updatedAt;
-	
+
 	@PrePersist
 	protected void onCreate() {
-		createdAt=LocalDateTime.now();
-		updatedAt=LocalDateTime.now();
+		createdAt = LocalDateTime.now();
+		updatedAt = LocalDateTime.now();
 	}
-	
+
 	@PreUpdate
 	protected void onUpdate() {
-		updatedAt=LocalDateTime.now();
+		updatedAt = LocalDateTime.now();
 	}
-	
+
 	protected Vendor() {
 	}
 
@@ -127,5 +128,15 @@ public class Vendor {
 		return updatedAt;
 	}
 
+	public Vendor(String name,String email,String phone,String address,String gstin,VendorStatus status) {
+		this.name = name;
+		this.email = email;
+		this.phone = phone;
+		this.address = address;
+		this.gstin = gstin;
+		this.status = status!=null?status:VendorStatus.ACTIVE;
+	}
+	
+	
 
 }
